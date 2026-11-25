@@ -1,5 +1,7 @@
 # Different types of searches
 # If unsuccessful, all will return -1
+
+
 import math
 from collections.abc import Iterable, Sequence
 from typing import Any, Protocol, TypeVar
@@ -29,6 +31,7 @@ def linear(items: Iterable[T], target: T) -> int:
     for index, item in enumerate(items):
         if item == target:
             return index
+
     return -1
 
 
@@ -49,7 +52,7 @@ def binary[T: Comparable](items: Sequence[T], target: T) -> int:
     """
 
     left = 0
-    right = len(items)
+    right = len(items) - 1
 
     while left <= right:
         # 1. Find the middle of the range
@@ -129,7 +132,7 @@ def interpolation(items: Sequence[int | float], target: float) -> int:
         if items[low] == items[high]:
             return low if items[low] == target else -1
 
-        # Estimate the target position proportionally
+        # 1. Estimate the target position proportionally
         pos = low + int(
             ((target - items[low]) * (high - low)) // (items[high] - items[low])
         )

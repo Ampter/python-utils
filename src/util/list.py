@@ -1,6 +1,5 @@
-# Utils for operations
-# With lists
-# Full API can be found in README.md
+# Utils for operations with lists
+# TODO: Add more funcs and test for them
 
 
 def chunk(item: list, amount: int) -> list[list]:
