@@ -2,7 +2,36 @@
 # Only takes in lists
 
 
+def swap(elements, i, j):
+    """
+    Swaps two elements in a list in place.
+
+    Args:
+        elements (list): The list to modify.
+        i (int): Index of the first element.
+        j (int): Index of the second element.
+
+    Returns:
+        None
+    """
+    elements[i], elements[j] = elements[j], elements[i]
+
+
 def bubble(arr: list) -> list:
+    """
+    Uses bubble sort on a list.
+    Bubble sort compares adjacent elements and swaps them if they are in the wrong order.
+    The largest elements "bubble" up to the top, and each pass places the largest element already in its final position.
+    Complexity of best case is O(n), average and worst is O(n**2).
+    Usually not used in practice, very slow and inefficient.
+
+    Args:
+        arr (list): The list to sort.
+
+    Returns:
+        list: The sorted list.
+    """
+
     if arr == []:
         return arr
     swapped = True
@@ -13,7 +42,7 @@ def bubble(arr: list) -> list:
 
         for i in range(length - 1):
             if arr[i] > arr[i + 1]:
-                arr[i], arr[i + 1] = arr[i + 1], arr[i]
+                swap(arr, i, i + 1)
                 swapped = True
 
         length -= 1
@@ -22,6 +51,19 @@ def bubble(arr: list) -> list:
 
 
 def selection(arr: list) -> list:
+    """
+    Uses selection sort on a list.
+    Selection sort finds the smallest unsorted portion, and then it will move it to begin it.
+    Selection sort selects the lowest element on each pass and places it in its final position.
+    Complexity in best case, worst and average case is O(n**2).
+
+    Args:
+        arr (list): The list to sort.
+
+    Returns:
+        list: The sorted list.
+    """
+
     if arr == []:
         return arr
     length = len(arr)
@@ -34,12 +76,25 @@ def selection(arr: list) -> list:
                 min_index = j
 
         if min_index != i:
-            arr[i], arr[min_index] = arr[min_index], arr[i]
+            swap(arr, i, min_index)
 
     return arr
 
 
 def insertion(arr: list) -> list:
+    """
+    Uses insertion sort on a list.
+    Insertions builds a sorted partition of the list and inserts one element at a time into its correct position.
+    Elements are shifted to make room for a new element. The sorte portion becomes bigger from left to right.
+    Complexity in best case is O(n), average and worst case are O(n**2).
+
+    Args:
+        arr (list): The list to sort.
+
+    Returns:
+        list: The sorted list.
+    """
+
     if arr == []:
         return arr
     length = len(arr)
@@ -58,6 +113,17 @@ def insertion(arr: list) -> list:
 
 
 def merge_array(left: list, right: list) -> list:
+    """
+    A utility function to merge 2 arrays.
+    Used for meerge sort.
+
+    Args:
+        left (list): Leftmost list.
+        right (list): Rightmost list.
+
+    Returns:
+        list: Merged list.
+    """
     result = []
     i = 0
     j = 0
@@ -77,6 +143,19 @@ def merge_array(left: list, right: list) -> list:
 
 
 def merge(arr: list) -> list:
+    """
+    Uses merge sort on a list.
+    Merge sort divides an array, sorts it, and then merges it.
+    It uses a divide-and-conquer type of approach.
+    It will divide arrays until individual elements remain, then it merges the subarrays.
+    Complexity in best, average and worst case is O(n log(n))
+
+    Args:
+        arr (list): The list to sort.
+
+    Returns:
+        list: The sorted list.
+    """
     if not arr:
         return arr
 
@@ -96,19 +175,44 @@ def merge(arr: list) -> list:
 
 
 def partition(arr: list, low: int, high: int) -> int:
+    """
+    Partitions a segment of a list around a pivot using the Lomuto scheme.
+    Elements less than or equal to the pivot are moved before it, and greater elements after it.
+    The pivot is chosen as the last element in the segment.
+
+    Args:
+        arr (list): The list to partition.
+        low (int): Index of the first element in the segment.
+        high (int): Index of the last element, which is used as the pivot.
+
+    Returns:
+        int: The final index of the pivot.
+    """
     pivot = arr[high]
     i = low - 1
 
     for j in range(low, high):
         if arr[j] <= pivot:
             i += 1
-            arr[i], arr[j] = arr[j], arr[i]
+            swap(arr, i, j)
 
-    arr[i + 1], arr[high] = arr[high], arr[i + 1]
+    swap(arr, i + 1, high)
     return i + 1
 
 
 def quick(arr: list) -> list:
+    """
+    Uses quick sort on a list.
+    Quick sort picks a pivot, partitions the list around it, and sorts the partitions.
+    This implementation uses an explicit stack instead of recursion.
+    Complexity in best and average case is O(n log(n)), worst case is O(n**2).
+
+    Args:
+        arr (list): The list to sort.
+
+    Returns:
+        list: The sorted list.
+    """
     if arr == []:
         return arr
 
@@ -129,3 +233,105 @@ def quick(arr: list) -> list:
                 stack.append((pivot_index + 1, high))
 
     return arr
+
+
+def counting(arr: list, exp: int) -> list:
+    """
+    A utility function for radix sort that orders elements by a single digit.
+    Uses counting sort to arrange the elements by the digit at the given exponent.
+    Only works with non-negative integers.
+
+    Args:
+        arr (list): The list to sort.
+        exp (int): The power of ten identifying the digit to sort by.
+
+    Returns:
+        list: The list ordered by the selected digit.
+    """
+    length = len(arr)
+    output = [0] * length
+    count = [0] * 10
+
+    for i in range(length):
+        digit = (arr[i] // exp) % 10
+        count[digit] += 1
+
+    for i in range(1, 10):
+        count[i] += count[i - 1]
+
+    for i in range(length - 1, -1, -1):
+        digit = (arr[i] // exp) % 10
+        output[count[digit] - 1] = arr[i]
+        count[digit] -= 1
+
+    return output
+
+
+def radix(arr: list) -> list:
+    """
+    Uses radix sort on a list.
+    Radix sort orders numbers digit by digit, from the least significant to the most significant.
+    It uses counting sort for each digit.
+    Complexity is O(d * n), where d is the number of digits.
+    Only works with non-negative integers.
+
+    Args:
+        arr (list): The list to sort.
+
+    Returns:
+        list: The sorted list.
+    """
+    if not arr:
+        return arr
+
+    exp = 1
+
+    while max(arr) // exp > 0:
+        arr = counting(arr, exp)
+        exp *= 10
+
+    return arr
+
+
+def min_max_sweep_sort(elements, get_value=lambda x: x):
+    """
+    Sorts a list in place by finding the minimum and maximum in a single sweep.
+    The minimum is moved to the left edge and the maximum to the right edge, then the range shrinks.
+    Complexity is O(n**2).
+
+    Args:
+        elements (list): The list to sort.
+        get_value (callable): Function returning the value to compare. Defaults to identity.
+
+    Returns:
+        None
+    """
+
+    left, right = 0, len(elements) - 1
+
+    while left < right:
+        min_idx = max_idx = left
+        min_val = max_val = get_value(elements[left])
+
+        # Single pass to find both extremes, caching values
+        for i in range(left + 1, right + 1):
+            v = get_value(elements[i])
+            if v < min_val:
+                min_val, min_idx = v, i
+            if v > max_val:
+                max_val, max_idx = v, i
+
+        # Move min to left edge
+        if min_idx != left:
+            swap(elements, left, min_idx)
+            if max_idx == left:  # max was at left; swap relocated it
+                max_idx = min_idx
+
+        # Move max to right edge (skip if already in place by value)
+        if max_idx != right and get_value(elements[max_idx]) > get_value(
+            elements[right]
+        ):
+            swap(elements, max_idx, right)
+
+        left += 1
+        right -= 1
