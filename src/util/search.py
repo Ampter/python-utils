@@ -25,6 +25,8 @@ def linear(items: Iterable[T], target: T) -> int:
     Returns:
         int: The index of the found element, returns -1 if not found
 
+
+
     """
 
     # 1. For every item, compare to target

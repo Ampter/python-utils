@@ -254,7 +254,7 @@ def counting(arr: list, exp: int) -> list:
     """
     A utility function for radix sort that orders elements by a single digit.
     Uses counting sort to arrange the elements by the digit at the given exponent.
-    Only works with non-negative integers.
+    Only works with positive integers.
 
     Args:
         arr (list): The list to sort.
