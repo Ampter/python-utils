@@ -15,7 +15,7 @@ class Comparable(Protocol):
 
 def linear(items: Iterable[T], target: T) -> int:
     """
-    Uses linear search to find an element of a given list
+    Uses linear search to find an element of a given iterable type
     Time complexity is always O(n), least efficient type of search.
 
     Args:

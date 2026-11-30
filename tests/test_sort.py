@@ -1,5 +1,6 @@
 import random
 import unittest
+from typing import TYPE_CHECKING, Any
 
 from util.sort import (
     bubble,
@@ -15,9 +16,16 @@ from util.sort import (
     swap,
 )
 
+if TYPE_CHECKING:
+    _Base = unittest.TestCase
+else:
+    _Base = object
 
-class SortAlgorithmTests:
-    algorithm = None
+
+class SortAlgorithmTests(_Base):
+    @staticmethod
+    def algorithm(items: list[Any], /) -> list[Any]:
+        raise NotImplementedError
 
     def sort(self, items):
         return self.algorithm(list(items))
@@ -263,7 +271,9 @@ class MinMaxSweepSortTests(unittest.TestCase):
         )
 
     def test_custom_key(self):
-        self.assertEqual(self.sort(["bbb", "a", "cc"], get_value=len), ["a", "cc", "bbb"])
+        self.assertEqual(
+            self.sort(["bbb", "a", "cc"], get_value=len), ["a", "cc", "bbb"]
+        )
 
     def test_custom_key_with_tuples(self):
         items = [(1, "c"), (2, "a"), (3, "b")]
