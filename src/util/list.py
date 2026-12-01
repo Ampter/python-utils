@@ -2,7 +2,6 @@
 # TODO: Add more funcs and test for them
 
 from collections.abc import Hashable, Sequence
-from operator import itemgetter
 from typing import Any, Protocol, TypeVar
 
 from search import binary

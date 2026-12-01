@@ -29,7 +29,7 @@ for relative comparison only. `radix` only works with non-negative integers.
 | `linear`        | O(1)      | O(n)         | O(n)       | ~1.61 ms       |
 | `jump`          | O(1)      | O(√n)        | O(√n)      | ~0.0177 ms     |
 | `binary`        | O(1)      | O(log n)     | O(log n)   | ~0.00126 ms    |
-| `interpolation` | O(1)      | O(log log n) | O(n)       | s ms           |
+| `interpolation` | O(1)      | O(log log n) | O(n)       | ~0.00071s ms   |
 
 Measured speed is the average time per search, taking the best of 3 runs of 400 searches on a sorted list of 100,000 unique random integers. Timings are hardware-dependent and intended for relative comparison only.
 
