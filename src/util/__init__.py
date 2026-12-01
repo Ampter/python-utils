@@ -1,6 +1,9 @@
 from . import list, search
 from .list import (
+    average,
     chunk,
+    median,
+    most_common,
     slugify,
 )
 from .search import (
@@ -21,6 +24,7 @@ from .sort import (
 )
 
 __all__ = [
+    "average",
     "binary",
     "bubble",
     "chunk",
@@ -29,8 +33,10 @@ __all__ = [
     "jump",
     "linear",
     "list",
+    "median",
     "merge",
     "min_max_sweep_sort",
+    "most_common",
     "quick",
     "radix",
     "search",

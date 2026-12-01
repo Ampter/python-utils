@@ -228,7 +228,7 @@ def quick(arr: list) -> list:
     Returns:
         list: The sorted list.
     """
-    if arr == []:
+    if not arr:
         return arr
 
     length = len(arr)
