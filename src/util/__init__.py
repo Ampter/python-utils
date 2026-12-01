@@ -1,10 +1,15 @@
 from . import list, search
 from .list import (
+    all_indexes,
     average,
     chunk,
+    max_subarray_list,
+    max_subarray_sum,
     median,
     most_common,
     slugify,
+    two_sum_index,
+    two_sum_num,
 )
 from .search import (
     binary,
@@ -24,6 +29,7 @@ from .sort import (
 )
 
 __all__ = [
+    "all_indexes",
     "average",
     "binary",
     "bubble",
@@ -33,6 +39,8 @@ __all__ = [
     "jump",
     "linear",
     "list",
+    "max_subarray_list",
+    "max_subarray_sum",
     "median",
     "merge",
     "min_max_sweep_sort",
@@ -43,4 +51,6 @@ __all__ = [
     "selection",
     "slugify",
     "swap",
+    "two_sum_index",
+    "two_sum_num",
 ]

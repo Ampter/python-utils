@@ -1,11 +1,12 @@
 # Utils for operations with lists
 # TODO: Add more funcs and test for them
 
+import re
 from collections.abc import Hashable, Sequence
 from typing import Any, Protocol, TypeVar
 
-from search import binary
-from sort import quick
+from .search import binary
+from .sort import quick
 
 
 class Comparable(Protocol):
@@ -28,6 +29,9 @@ def chunk(item: list, amount: int) -> list[list]:
         list: a list containing the chunked list.
     """
 
+    if amount <= 0:
+        raise ValueError("amount must be greater than zero")
+
     chunks = []
     for start in range(0, len(item), amount):
         end = start + amount
@@ -47,8 +51,8 @@ def slugify(text: str) -> str:
         str: The slugified string
     """
 
-    slugified = text.strip().lower().replace(" ", "-")
-    return slugified
+    slugified = re.sub(r"[^a-z0-9]+", "-", text.strip().lower())
+    return slugified.strip("-")
 
 
 def most_common[T: Hashable](items: Sequence[T]) -> int:
@@ -117,8 +121,11 @@ def median(arr: Sequence[float], round_to: int = 2) -> float:
         round_to (int): Round to how many decimal place, optional (default: 2).
 
     Returns:
-        float: Description.
+        float: The median of the given iterable, or 0.0 if it is empty.
     """
+
+    if not arr:
+        return 0.0
 
     arr = quick(list(arr))
     length = len(arr)
@@ -234,20 +241,22 @@ def two_sum_index(arr: Sequence[float], target: int) -> list:
         target (int): Target sun.
 
     Returns:
-        list: 2 floats that add up to the target.
+        list: The indexes of the two numbers that add up to the target,
+        or [-1, -1] if no such pair exists.
     """
 
     if not arr:
         return [-1, -1]
 
-    sorted_arr = quick(list(arr))
-    item = two_sum_num(sorted_arr, target)
-    item = quick(list(item))
+    seen: dict[float, int] = {}
 
-    a = binary(sorted_arr, item[0])
-    b = binary(sorted_arr, item[1])
+    for index, value in enumerate(arr):
+        complement = target - value
+        if complement in seen:
+            return [seen[complement], index]
+        seen[value] = index
 
-    return [a, b]
+    return [-1, -1]
 
 
 def all_indexes[T: Comparable](arr: Sequence[T], target: T) -> list[int]:
