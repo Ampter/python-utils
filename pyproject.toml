@@ -5,6 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "util"
 version = "0.3.0"
+requires-python = ">=3.12"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "basedpyright>=1.0",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
