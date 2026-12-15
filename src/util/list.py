@@ -1,5 +1,4 @@
 # Utils for operations with lists
-# TODO: Add more funcs and test for them
 
 import re
 from collections.abc import Hashable, Sequence

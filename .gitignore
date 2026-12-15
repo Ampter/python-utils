@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Visualizations
+.visual/sort/media
+.visual/sort/__pycache__
+.visual/search/media
+.visual/search/__pycache__
+.visual/graph/media
+.visual/graph/__pycache__
+
+# WIP
+src/util/graphs.py

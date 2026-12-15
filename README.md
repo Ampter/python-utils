@@ -2,6 +2,22 @@
 
 Utility functions and algorithms for Python.
 
+## Visualizations
+
+### Sorting algorithms
+
+Click the preview to watch all the sorting algorithms race through the same
+array of 100 random values.
+
+[![Sorting algorithms animation](.visual/sort/final/thumbnail.png)](.visual/sort/final/main.mp4)
+
+### Searching algorithms
+
+Click the preview to watch linear, binary, jump, and interpolation search find
+the same target in a sorted array.
+
+[![Searching algorithms animation](.visual/search/final/thumbnail.png)](.visual/search/final/main.mp4)
+
 ## Sorting algorithms
 
 `util.sort` provides the following sorting functions:
