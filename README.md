@@ -34,7 +34,7 @@ the same target in a sorted array.
 
 Measured speed is the median of 15 runs sorting 1,000 random integers in the range
 0-99,999 with CPython 3.14 on Linux. Timings are hardware-dependent and intended
-for relative comparison only. `radix` only works with non-negative integers.
+for relative comparison only. `radix` only works with integers.
 
 ## Searching algorithms
 
