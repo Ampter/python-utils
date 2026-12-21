@@ -38,7 +38,6 @@ __all__ = [
     "interpolation",
     "jump",
     "linear",
-    "list",
     "max_subarray_list",
     "max_subarray_sum",
     "median",

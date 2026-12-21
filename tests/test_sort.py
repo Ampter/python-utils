@@ -243,7 +243,7 @@ class MinMaxSweepSortTests(unittest.TestCase):
     def sort(self, items, **kwargs):
         elements = list(items)
         result = min_max_sweep_sort(elements, **kwargs)
-        self.assertIsNone(result)
+        self.assertIs(result, elements)
         return elements
 
     def test_empty_list(self):

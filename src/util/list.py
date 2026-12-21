@@ -138,7 +138,7 @@ def median(arr: Sequence[float], round_to: int = 2) -> float:
         left = len(arr) // 2
         right = len(arr) // 2
 
-    result = round(average([arr[left], arr[right]]), round_to)
+    result = round((arr[left] + arr[right]) / 2, round_to)
 
     return result
 
