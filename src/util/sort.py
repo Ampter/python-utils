@@ -1,6 +1,8 @@
 # Implements different sorting algorithms
 # Only takes in lists
 
+import random
+
 
 def swap(elements, i, j):
     """
@@ -212,6 +214,36 @@ def partition(arr: list, low: int, high: int) -> int:
     return i + 1
 
 
+def partition_three_way(arr: list, low: int, high: int) -> tuple[int, int]:
+    """
+    Partitions a segment of a list into three parts around a random pivot.
+    Elements less than the pivot are moved first, then equal ones, then greater ones.
+
+    Args:
+        arr (list): The list to partition.
+        low (int): Index of the first element in the segment.
+        high (int): Index of the last element in the segment.
+
+    Returns:
+        tuple[int, int]: First and last index of the elements equal to the pivot.
+    """
+    pivot = arr[random.randint(low, high)]
+    lower, i, upper = low, low, high
+
+    while i <= upper:
+        if arr[i] < pivot:
+            swap(arr, lower, i)
+            lower += 1
+            i += 1
+        elif arr[i] > pivot:
+            swap(arr, i, upper)
+            upper -= 1
+        else:
+            i += 1
+
+    return lower, upper
+
+
 def quick(arr: list) -> list:
     """
     Uses quick sort on a list.
@@ -239,13 +271,9 @@ def quick(arr: list) -> list:
         low, high = stack.pop()
 
         if low < high:
-            pivot_index = partition(arr, low, high)
-
-            if pivot_index - 1 > low:
-                stack.append((low, pivot_index - 1))
-
-            if pivot_index + 1 < high:
-                stack.append((pivot_index + 1, high))
+            first, last = partition_three_way(arr, low, high)
+            stack.append((low, first - 1))
+            stack.append((last + 1, high))
 
     return arr
 
@@ -288,7 +316,7 @@ def radix(arr: list) -> list:
     Radix sort orders numbers digit by digit, from the least significant to the most significant.
     It uses counting sort for each digit.
     Complexity is O(d * n), where d is the number of digits.
-    Only works with non-negative integers.
+    Works with integers, including negative ones. Sorts the list in place.
 
     Measured speed: ~0.21 ms for 1,000 random integers (0-99,999) on CPython 3.14,
     median of 15 runs.
@@ -302,9 +330,19 @@ def radix(arr: list) -> list:
     if not arr:
         return arr
 
-    exp = 1
+    # counting() needs non-negative values, so sort negatives by magnitude
+    negatives = _radix_non_negative([-x for x in arr if x < 0])
+    others = _radix_non_negative([x for x in arr if x >= 0])
+    arr[:] = [-x for x in reversed(negatives)] + others
 
-    while max(arr) // exp > 0:
+    return arr
+
+
+def _radix_non_negative(arr: list) -> list:
+    exp = 1
+    largest = max(arr, default=0)
+
+    while largest // exp > 0:
         arr = counting(arr, exp)
         exp *= 10
 
@@ -325,7 +363,7 @@ def min_max_sweep_sort(elements, get_value=lambda x: x):
         get_value (callable): Function returning the value to compare. Defaults to identity.
 
     Returns:
-        None
+        list: The sorted list.
     """
 
     left, right = 0, len(elements) - 1
@@ -356,3 +394,5 @@ def min_max_sweep_sort(elements, get_value=lambda x: x):
 
         left += 1
         right -= 1
+
+    return elements
